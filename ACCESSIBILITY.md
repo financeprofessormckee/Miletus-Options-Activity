@@ -1,20 +1,20 @@
 # Accessibility Conformance Report
 
 **Product:** Stars & Straddles: An Ionian Options Strategy Simulator (interactive teaching webtool)
-**Version / location:** `Coding Projects/Miletus Options Activity` (`index.html`, `styles.css`, `app.js`, `assets/`)
+**Version / files:** `index.html`, `styles.css`, `app.js`, `assets/`
 **Report date:** 2026-07-09
 **Evaluator:** Eric McKee, Paul and Virginia Engler College of Business, West Texas A&M University
 **Standards evaluated:**
-- **WCAG 2.2 Level AA** (primary — per IT directive to audit against 2.2, not only 2.1)
-- **WCAG 2.1 Level AA** (backward-compatibility, incl. **4.1.1 Parsing**, as required by the publishing journal)
+- **WCAG 2.2 Level AA** (primary; the current W3C Recommendation)
+- **WCAG 2.1 Level AA**, including **4.1.1 Parsing** (the standard adopted by the U.S. Department of Justice's 2024 ADA Title II rule)
 
 **Evaluation methods:**
-- Manual source-code review of all HTML/CSS/JS against the offline W3C normative specifications at `Templates/accessibility-wcag/WCAG21.html` and `WCAG22.html`.
+- Manual source-code review of all HTML/CSS/JS against the W3C WCAG 2.1 and 2.2 Recommendations.
 - Keyboard-only walkthrough of the full multi-step flow (draw prophecy → size up strategies → optional math drill → choose → reveal → reflect), including tab order, focus visibility, radio operation and the `<details>` drill.
 - Programmatic contrast-ratio calculation (WCAG relative-luminance formula) for every text/background and non-text/background pair.
 - Screen-reader semantics review of the rendered accessibility tree (landmarks, roles, names, live regions, SVG `role="img"` labels, focus management on the harvest reveal).
 
-**Conformance result:** The webtool **conforms to WCAG 2.2 Level AA** and, for the journal's requirement, **conforms to WCAG 2.1 Level AA** (including 4.1.1 Parsing).
+**Conformance result:** The webtool **conforms to WCAG 2.2 Level AA** and **conforms to WCAG 2.1 Level AA** (including 4.1.1 Parsing).
 
 Status values: **Supports** = meets the criterion · **Partially Supports** = meets with minor exceptions · **Does Not Support** = fails · **Not Applicable** = no relevant content.
 
@@ -41,7 +41,7 @@ Status values: **Supports** = meets the criterion · **Partially Supports** = me
 | 3.1.1 | Language of Page | A | Supports | `<html lang="en">`. |
 | 3.2.1 / 3.2.2 | On Focus / On Input | A | Supports | No context change on focus; revealing later steps happens only on explicit button activation, never on input. |
 | 3.3.1 / 3.3.2 | Error Identification / Labels or Instructions | A | Supports | The optional math drill identifies wrong cells in text and shows the correct value; inputs carry labels and instructions; the reasoning textareas are free-form with no validation. |
-| 4.1.1 | Parsing | A | Supports | Valid HTML5, unique `id`s, well-formed nesting. Per the W3C 2.1 erratum this SC "should be considered as always satisfied for any content using HTML or XML." Retained here because the publishing journal cites WCAG 2.1. |
+| 4.1.1 | Parsing | A | Supports | Valid HTML5, unique `id`s, well-formed nesting. Per the W3C 2.1 erratum this SC "should be considered as always satisfied for any content using HTML or XML." Retained here because WCAG 2.1 includes it. |
 | 4.1.2 | Name, Role, Value | A | Supports | Native controls expose name/role/value; the radio group exposes `radiogroup` role with an accessible name; numeric drill inputs use `aria-label`. |
 | 4.1.3 | Status Messages | AA | Supports | The payoff-check, expected-payoff, and choice feedback boxes and the copy-status line are `aria-live="polite"` (copy status also `role="status"`), announcing results without moving focus; the harvest reveal moves focus to a labelled result region. |
 
@@ -60,7 +60,7 @@ Status values: **Supports** = meets the criterion · **Partially Supports** = me
 | 3.3.7 | Redundant Entry | A | Not Applicable | No information is auto-required to be re-entered; the optional practice fields are not a multi-step submission. |
 | 3.3.8 | Accessible Authentication (Minimum) | AA | Not Applicable | No login or authentication; all state is in-memory only. |
 | 3.3.9 | Accessible Authentication (Enhanced) | AAA | Not Applicable | No authentication. |
-| 4.1.1 | Parsing | — | *Removed in 2.2* | Removed from WCAG 2.2. Still evaluated above for the journal's 2.1 requirement (Supports). |
+| 4.1.1 | Parsing | — | *Removed in 2.2* | Removed from WCAG 2.2. Still evaluated above for WCAG 2.1 (Supports). |
 
 ---
 
