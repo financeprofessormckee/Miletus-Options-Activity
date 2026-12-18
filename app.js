@@ -259,9 +259,12 @@ function renderProbReminder() {
 
 /* ----------------------------- Flow ----------------------------- */
 
-function drawProphecyCard() {
-  const idx = Math.floor(Math.random() * PROPHECIES.length);
-  state.selectedProphecy = PROPHECIES[idx];
+// excludeKey: on a replay, the card just played, so "Try Another Prophecy"
+// always deals a different one. The first draw picks from all cards.
+function drawProphecyCard(excludeKey) {
+  const deck = PROPHECIES.filter((p) => p.key !== excludeKey);
+  const idx = Math.floor(Math.random() * deck.length);
+  state.selectedProphecy = deck[idx];
 
   renderProphecyCard(state.selectedProphecy);
   renderOutcomeTable();
@@ -554,6 +557,7 @@ function revealHarvest() {
 // remain in state.runs so the discussion summary can span multiple attempts.
 function resetForReplay() {
   trackEvent('play-again', 'Drew another prophecy');
+  const previousKey = state.selectedProphecy ? state.selectedProphecy.key : null;
   state.selectedProphecy = null;
   state.studentExpectedPayoffs = { call: null, spread: null, straddle: null };
   state.chosenStrategy = null;
@@ -574,7 +578,7 @@ function resetForReplay() {
   $("revealActions").classList.add("hidden");
   $("mathDrill").open = false;
 
-  drawProphecyCard(); // re-renders tables, diagrams, inputs and a new prophecy
+  drawProphecyCard(previousKey); // re-renders tables, diagrams, inputs and a different prophecy
   show("sec-reason");
 }
 

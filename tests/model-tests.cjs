@@ -201,4 +201,21 @@ equal({ ...state.studentExpectedPayoffs }, { call: 36.05, spread: 20.2, straddle
 equal(element('expectedFeedback').innerHTML.includes('<strong>Simple Call</strong>'), true,
   'Drill feedback names the Simple Call as best on card A');
 
+// "Try Another Prophecy" never deals the card just played (issue #3), and over
+// the range of random draws it can reach every other card.
+const { resetForReplay } = runInContext('({ resetForReplay })', context);
+for (const previous of PROPHECIES) {
+  const dealt = new Set();
+  for (const r of [0, 0.25, 0.5, 0.75, 0.999]) {
+    state.selectedProphecy = previous;
+    setRandom(r);
+    resetForReplay();
+    equal(state.selectedProphecy.key !== previous.key, true,
+      `Replay after "${previous.title}" with random ${r} deals a different card`);
+    dealt.add(state.selectedProphecy.key);
+  }
+  equal(dealt.size, PROPHECIES.length - 1,
+    `Replay after "${previous.title}" can deal each of the other cards`);
+}
+
 console.log(`${checks} model checks passed.`);
