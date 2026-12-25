@@ -536,6 +536,41 @@ const takeaways = element('takeaways').innerHTML;
 equal(lessons.every(({ title, body: lesson }) => takeaways.includes(`${title}</h4><p>${lesson}</p>`)), true,
   'Results screen shows every general takeaway');
 
+// "Draw My Prophecy Card and Begin" deals the first card, and "Try Another Prophecy" deals the rest. Play two
+// rounds and go back to Draw at each step, as long as the page still shows it, with draws that would deal each
+// of the three cards. The card, the choice and the harvest must stay as they were.
+const drawShown = () => !element('drawBtn').classList.contains('hidden');
+function goBackToDraw(step) {
+  const round = () => [state.selectedProphecy.title, element('prophecyCard').innerHTML, state.chosenStrategy,
+    element('revealResult').innerHTML, state.runs.length];
+  const before = round();
+  for (const draw of [0.1, 0.5, 0.9]) {
+    setRandom(draw);
+    if (drawShown()) press('drawBtn');
+    equal(round(), before, `Going back to Draw ${step}, with a draw of ${draw}, leaves the round alone`);
+  }
+}
+Object.assign(state, { runs: [], selectedProphecy: null, harvestResult: null });
+element('drawBtn').classList.remove('hidden');
+setRandom(0.5);
+press('drawBtn');
+equal(drawShown(), true, 'Draw stays on the page while it has keyboard focus');
+press('toReason');
+for (const strategy of ['straddle', 'call']) {
+  goBackToDraw(`before choosing the ${strategy}`);
+  Object.assign(radio, { value: strategy, checked: true });
+  press('submitChoice');
+  goBackToDraw(`after choosing the ${strategy}`);
+  setRandom(0.999);
+  press('revealBtn');
+  goBackToDraw(`after the ${strategy}'s harvest`);
+  setRandom(0.1);
+  press('replayBtn'); // after card B, this deals card A
+}
+equal(Array.from(state.runs, (run) => [run.prophecyTitle, run.chosenLabel, run.decisionGood]),
+  [['A Year of Turmoil', 'Straddle', true], ['A Bountiful Omen', 'Simple Call', true]],
+  'Each choice is judged on the card it was made for');
+
 // One session from the first screen. Each press opens the next step, and nothing else, and takes the
 // student to it.
 const steps = ['sec-prophecy', 'sec-quotes', 'sec-reason', 'sec-choice', 'toReveal', 'sec-reveal',
