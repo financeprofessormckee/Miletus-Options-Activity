@@ -827,6 +827,9 @@ function wire() {
   });
 
   $("toReason").addEventListener("click", () => {
+    // From here the round keeps its card, and "Try Another Prophecy" deals the next one. Hiding
+    // the Draw button on its own click instead would drop keyboard focus.
+    $("drawBtn").classList.add("hidden");
     show("sec-reason");
     $("sec-reason").scrollIntoView({ behavior: "smooth", block: "start" });
   });
