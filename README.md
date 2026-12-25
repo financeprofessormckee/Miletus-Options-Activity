@@ -27,8 +27,9 @@ To help students understand the underlying math, the tool relies on the followin
 ### Model tests
 
 Run `node tests/model-tests.cjs` from the repository root to check strategy payoffs,
-expected payoffs, the best strategy for each prophecy card,
-the harvest draw, the recorded run and discussion summary, and the expected-payoff drill. The tests use Node.js
+expected payoffs, the best strategy for each prophecy card, the quote sheet, the payoff tables
+and diagrams, the harvest draw, both practice drills, the reveal and its verdicts, the results
+screen, replays, and the recorded runs and discussion summary. The tests use Node.js
 built-ins and require no installation beyond Node.js.
 
 ### Accessibility
